@@ -1,0 +1,18 @@
+services:
+  payment-api:
+    build:
+      context: .
+      target: development
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      DOTNET_USE_POLLING_FILE_WATCHER: "true"
+    ports:
+      - "127.0.0.1:8082:8080"
+    volumes:
+      - .:/app
+      - payment_bin:/app/bin
+      - payment_obj:/app/obj
+
+volumes:
+  payment_bin:
+  payment_obj:
